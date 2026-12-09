@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: wagtail-font-awesome-svg
+  version: "2.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/w/wagtail-font-awesome-svg/wagtail_font_awesome_svg-${{ version }}.tar.gz
+  sha256: aac01b5ea8b0c3de3e363a91aa5067f514b9cd385224d6ba7153d9de47120493
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - wagtail
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - wagtailfontawesomesvg
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Font Awesome icons as SVG for Wagtail
+  license: Unlicense AND MIT
+  license_file:
+    - LICENSE
+    - wagtailfontawesomesvg/templates/wagtailfontawesomesvg/regular/copyright.svg
+    - wagtailfontawesomesvg/templates/wagtailfontawesomesvg/solid/copyright.svg
+  homepage: https://github.com/wagtail-nest/wagtail-font-awesome-svg
+
+extra:
+  recipe-maintainers:
+    - rxm7706
